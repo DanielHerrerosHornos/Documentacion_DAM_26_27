@@ -42,6 +42,7 @@ public class Helper {
         }
         return contadorVocales;
     }
+    //
     public static int obtenerNumeroconsonantes_1(String frase) {
         int contadorConsonantes = 0;
         for (int i = 0; i < frase.length(); i++) {
