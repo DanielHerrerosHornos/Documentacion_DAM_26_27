@@ -1,34 +1,49 @@
 package doc;
-import java.util.*;
+
+import java.util.List;
+
 public class Helper {
 
-    public static int contarCaracteres(String frase){
+    public static int obtenerNumeroCaracteresCadena(String frase) {
         return frase.length();
     }
-    public static int calcularVocales(String frase){
-        int contador= 0;
 
+    private static int obtenerNumeroVocalesCadena_1(String frase) {
+        int contadorVocales = 0;
         for (int i = 0; i < frase.length(); i++) {
             char caracter = frase.toLowerCase().charAt(i);
-            if( caracter == 'a'||caracter == 'e'||caracter == 'i'||caracter == 'o'||caracter == 'u') {
-                contador++;
-            }
+            if (caracter == 'a' || caracter == 'e' || caracter == 'i' || caracter == 'o'
+                    || caracter == 'i' || caracter == 'u' || caracter == 'á' ||
+                    caracter == 'é' || caracter == 'í' || caracter == 'ó' || caracter == 'ú'
+                    || caracter == 'ü')
+                contadorVocales++;
         }
-        return contador;
-        }
-    public static int calcularConsonantes(String frase){
-        int contador= 0;
-
-        for (int i = 0; i < frase.length(); i++) {
-            char caracter = frase.toLowerCase().charAt(i);
-            if( caracter == 'b'||caracter == 'c'||caracter == 'd'||caracter == 'f'||caracter == 'g'||caracter == 'h'||caracter == 'j'
-                    ||caracter == 'k'||caracter == 'p'||caracter == 'y'||caracter == 't'||caracter == 'r'||caracter == 'w'
-                    ||caracter == 'q'||caracter == 'ñ'||caracter == 'v'||caracter == 'z'||caracter == 's'||caracter == 'l') {
-                contador++;
-            }
-        }
-        return contador;
+        return contadorVocales;
     }
 
+    private static int obtenerNumeroVocalesCadena_2(String frase) {
+        List<Character> vocales = List.of('a', 'e', 'i', 'o', 'u', 'á', 'é',
+                'í', 'ó', 'ú', 'ü');
+        int contadorVocales = 0;
+        for (int i = 0; i < frase.length(); i++) {
+            char caracter = frase.toLowerCase().charAt(i);
+            if (vocales.contains(caracter))
+                contadorVocales++;
+        }
+        return contadorVocales;
+    }
+
+    public static int obtenerNumeroVocalesCadena_3(String frase) {
+        int contadorVocales = 0;
+        for (int i = 0; i < frase.length(); i++) {
+            String caracter = frase.toLowerCase().charAt(i) + "";
+            if (caracter.matches("[aeiouáéíóúü]"))
+                contadorVocales++;
+        }
+        return contadorVocales;
+    }
 
 }
+
+
+
