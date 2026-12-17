@@ -4,6 +4,9 @@ package doc;
 
 public class Helper {
 
+    public Helper() {
+    }
+
     public static int obtenerNumeroCaracteresCadena(String frase) {
         return frase.replace(" ","").length();
     }
@@ -55,7 +58,22 @@ public class Helper {
         return contadorConsonantes;
     }
 
+
+
+    public static int obtenerNumeroConsonantesCadena(String frase) {
+        String fraseLimpia = frase.replaceAll("[\\W\\d_]", "");
+        int nVocales = obtenerNumeroVocalesCadena_3(fraseLimpia);
+        return fraseLimpia.length() - nVocales;
+    }
+    public static int obtenerPalabrasCadena(String frase) {
+        return frase.split("\s+").length;
+    }
+    public static boolean contienePalabra(String frase, String palabra) {
+        return frase.toLowerCase().contains(palabra.toLowerCase());
+    }
+
+
+
+
 }
-
-
 
